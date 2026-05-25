@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTVA vs NTR | Ag Face-Off — May 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #07090f;
+  --bg-card: #0d1120;
+  --bg-card2: #111827;
+  --bg-surface: #151f35;
+  --border: #1e2d45;
+  --border-lt: #243554;
+  --txt: #dce6f0;
+  --txt2: #8496b0;
+  --txt3: #4a5f7a;
+  --blue: #3b82f6;
+  --blue-dim: #1e3a5f;
+  --green: #22c55e;
+  --green-dim: #14532d;
+  --gt: #4ade80;
+  --red: #ef4444;
+  --red-dim: #7f1d1d;
+  --rt: #f87171;
+  --amber: #f59e0b;
+  --at: #fcd34d;
+  --purple: #a78bfa;
+  --ctva: #3b82f6;
+  --ctva-dim: rgba(59,130,246,.12);
+  --ntr: #22c55e;
+  --ntr-dim: rgba(34,197,94,.12);
+  --mono: 'Courier New', 'Cascadia Code', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);font-size:13.5px;line-height:1.55}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(135deg,#07090f 0%,#0b1628 50%,#07090f 100%);border-bottom:1px solid var(--border);padding:28px 40px}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.hdr-label{font-size:9px;font-family:var(--mono);color:var(--txt3);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+.vs-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.co-block{text-align:center}
+.co-ticker{font-family:var(--mono);font-size:26px;font-weight:800;letter-spacing:.05em}
+.co-ticker.ctva{color:var(--ctva)}
+.co-ticker.ntr{color:var(--ntr)}
+.co-name-sm{font-size:11px;color:var(--txt2);margin-top:2px}
+.co-price{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--txt);margin-top:4px}
+.vs-pill{background:var(--bg-card);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--txt3);font-weight:700}
+.hdr-right{text-align:right}
+.report-title{font-size:20px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.report-sub{font-size:11px;color:var(--txt2)}
+.report-date{font-size:10px;color:var(--txt3);font-family:var(--mono);margin-top:3px}
+
+/* ── VERDICT BANNER ── */
+.verdict-wrap{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)}
+.verdict-side{padding:16px 40px;display:flex;align-items:flex-start;gap:18px;border-bottom:1px solid var(--border)}
+.verdict-side.ctva-side{border-right:1px solid var(--border);background:linear-gradient(135deg,#0a1525,#0d1625)}
+.verdict-side.ntr-side{background:linear-gradient(135deg,#091510,#0d1a10)}
+.v-icon{width:46px;height:46px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.v-icon.ctva-icon{background:var(--ctva-dim);border:1px solid rgba(59,130,246,.3)}
+.v-icon.ntr-icon{background:var(--ntr-dim);border:1px solid rgba(34,197,94,.3)}
+.v-text{}
+.v-stance-label{font-size:9px;font-family:var(--mono);color:var(--txt3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.v-stance{font-size:16px;font-weight:800;letter-spacing:.03em}
+.v-stance.ctva-stance{color:var(--at)}
+.v-stance.ntr-stance{color:var(--gt)}
+.v-rationale{font-size:11.5px;color:var(--txt2);margin-top:5px;line-height:1.5;max-width:480px}
+
+/* ── SCORECARD BAND ── */
+.scorecard{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.sc-cell{padding:13px 20px;border-right:1px solid var(--border);text-align:center}
+.sc-cell:last-child{border-right:none}
+.sc-metric{font-size:9px;font-family:var(--mono);color:var(--txt3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.sc-vals{display:flex;justify-content:center;align-items:baseline;gap:16px}
+.sc-val{text-align:center}
+.sc-v-label{font-size:8.5px;font-family:var(--mono);margin-bottom:2px}
+.sc-v-label.c{color:rgba(59,130,246,.75)}
+.sc-v-label.n{color:rgba(34,197,94,.75)}
+.sc-v-num{font-family:var(--mono);font-size:14px;font-weight:700}
+.sc-v-num.c{color:#93c5fd}
+.sc-v-num.n{color:#86efac}
+.sc-winner{font-size:8.5px;font-family:var(--mono);color:var(--txt3);margin-top:4px}
+.sc-winner.ntr{color:rgba(34,197,94,.7)}
+.sc-winner.ctva{color:rgba(59,130,246,.7)}
+.sc-winner.tie{color:var(--txt3)}
+
+/* ── TABS ── */
+.tabs-wrap{background:var(--bg-card);border-bottom:1px solid var(--border);padding:0 40px;position:sticky;top:0;z-index:100}
+.tabs-nav{display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs-nav::-webkit-scrollbar{display:none}
+.tbtn{background:none;border:none;border-bottom:2px solid transparent;padding:13px 17px;font-size:12px;font-weight:500;color:var(--txt2);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s;letter-spacing:.02em}
+.tbtn:hover{color:var(--txt);background:rgba(59,130,246,.04)}
+.tbtn.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* ── CONTENT ── */
+.tcontent{padding:28px 40px;max-width:1400px;margin:0 auto}
+.tpanel{display:none}.tpanel.active{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:20px 22px;margin-bottom:20px}
+.card.ctva-card{border-left:3px solid var(--ctva)}
+.card.ntr-card{border-left:3px solid var(--ntr)}
+.card.dual-card{border-left:3px solid #7c3aed}
+.ctitle{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--txt2);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ctitle::before{content:'';width:3px;height:13px;background:var(--blue);border-radius:2px;display:inline-block}
+.ctitle.ctva::before{background:var(--ctva)}
+.ctitle.ntr::before{background:var(--ntr)}
+.ctitle.purple::before{background:var(--purple)}
+
+/* ── SIDE-BY-SIDE GRID ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px}
+
+/* ── FACE-OFF TABLE ── */
+.fo-table{width:100%;border-collapse:collapse}
+.fo-table th{padding:9px 14px;font-size:9.5px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);border-bottom:1px solid var(--border);text-align:left}
+.fo-table th.center{text-align:center}
+.fo-table td{padding:10px 14px;border-bottom:1px solid rgba(30,45,69,.6);font-size:12.5px;vertical-align:middle}
+.fo-table td.metric{color:var(--txt2);font-size:11.5px}
+.fo-table td.ctva-td{color:#93c5fd;font-family:var(--mono);font-weight:600;text-align:center}
+.fo-table td.ntr-td{color:#86efac;font-family:var(--mono);font-weight:600;text-align:center}
+.fo-table td.winner-td{text-align:center}
+.fo-table tr:last-child td{border-bottom:none}
+.fo-table tr:hover td{background:rgba(255,255,255,.02)}
+.fo-table .section-hdr td{background:rgba(15,25,45,.6);font-size:9px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);padding:7px 14px;border-bottom:1px solid var(--border)}
+.winner-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9.5px;font-family:var(--mono);font-weight:700}
+.winner-badge.ntr{background:var(--ntr-dim);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.winner-badge.ctva{background:var(--ctva-dim);border:1px solid rgba(59,130,246,.3);color:#93c5fd}
+.winner-badge.tie{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--txt3)}
+
+/* ── PUTS & TAKES ── */
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.pt-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:20px 22px}
+.pt-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.pt-ticker{font-family:var(--mono);font-size:15px;font-weight:800}
+.pt-ticker.ctva{color:var(--ctva)}
+.pt-ticker.ntr{color:var(--ntr)}
+.pt-section{margin-bottom:14px}
+.pt-section-hdr{font-size:9px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pt-section-hdr.puts{color:var(--rt)}
+.pt-section-hdr.puts::before{content:'▼';font-size:8px}
+.pt-section-hdr.takes{color:var(--gt)}
+.pt-section-hdr.takes::before{content:'▲';font-size:8px}
+.pt-item{display:flex;gap:9px;margin-bottom:7px;font-size:12px;line-height:1.45;color:var(--txt)}
+.pt-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.pt-dot.put{background:var(--rt)}
+.pt-dot.take{background:var(--gt)}
+
+/* ── SCENARIO TABLE ── */
+.scenario-wrap{margin-bottom:20px}
+.scenario-table{width:100%;border-collapse:collapse}
+.scenario-table th{padding:10px 14px;font-size:9.5px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);border-bottom:1px solid var(--border);background:var(--bg-card2);text-align:left}
+.scenario-table td{padding:11px 14px;border-bottom:1px solid rgba(30,45,69,.5);font-size:12.5px;vertical-align:top}
+.scenario-table tr:last-child td{border-bottom:none}
+.scenario-label{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 9px;border-radius:3px;display:inline-block}
+.scenario-label.bull{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.scenario-label.bear{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#f87171}
+.scenario-label.base{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#fcd34d}
+
+/* ── TRADE SETUP ── */
+.trade-box{background:linear-gradient(135deg,#0b1a0e,#0d1e10);border:1px solid rgba(34,197,94,.2);border-radius:8px;padding:22px 26px;margin-bottom:20px}
+.trade-box-title{font-size:11px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gt);margin-bottom:14px}
+.trade-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.tl-cell{background:rgba(0,0,0,.3);border:1px solid rgba(34,197,94,.15);border-radius:5px;padding:12px 14px;text-align:center}
+.tl-label{font-size:8.5px;font-family:var(--mono);color:var(--txt3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.tl-val{font-family:var(--mono);font-size:17px;font-weight:700;color:#86efac}
+.tl-sub{font-size:10px;color:var(--txt3);margin-top:2px}
+
+.caution-box{background:linear-gradient(135deg,#1a0f0b,#1c1208);border:1px solid rgba(245,158,11,.2);border-radius:8px;padding:16px 20px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start}
+.caution-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.caution-body{}
+.caution-title{font-size:11px;font-family:var(--mono);color:var(--at);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.caution-text{font-size:12px;color:var(--txt2);line-height:1.5}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:13px 14px}
+.kpi.ctva-kpi{border-top:2px solid var(--ctva)}
+.kpi.ntr-kpi{border-top:2px solid var(--ntr)}
+.kpi-label{font-size:9px;font-family:var(--mono);color:var(--txt3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.kpi-val{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--txt)}
+.kpi-sub{font-size:10px;color:var(--txt3);margin-top:2px}
+
+/* ── CHART CONTAINERS ── */
+.chart-wrap{position:relative;height:240px}
+.chart-wrap.tall{height:300px}
+
+/* ── PROSE ── */
+.prose{font-size:13px;color:var(--txt2);line-height:1.65;margin-bottom:14px}
+.prose strong{color:var(--txt);font-weight:600}
+.prose em{color:var(--at);font-style:normal}
+
+/* ── TAGS ── */
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10.5px;font-family:var(--mono);margin:2px}
+.tag.green{background:var(--ntr-dim);border:1px solid rgba(34,197,94,.25);color:#86efac}
+.tag.blue{background:var(--ctva-dim);border:1px solid rgba(59,130,246,.25);color:#93c5fd}
+.tag.amber{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);color:#fcd34d}
+.tag.red{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);color:#f87171}
+.tag.purple{background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.25);color:#c4b5fd}
+
+/* ── RISK TABLE ── */
+.risk-row{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid rgba(30,45,69,.5)}
+.risk-row:last-child{border-bottom:none}
+.risk-sev{width:36px;flex-shrink:0}
+.risk-sev-pip{width:100%;height:4px;border-radius:2px;margin-top:7px}
+.risk-sev-pip.high{background:var(--rt)}
+.risk-sev-pip.med{background:var(--at)}
+.risk-sev-pip.low{background:var(--gt)}
+.risk-text{flex:1}
+.risk-title{font-size:12.5px;font-weight:600;color:var(--txt);margin-bottom:2px}
+.risk-desc{font-size:11.5px;color:var(--txt2);line-height:1.45}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:20px 0}
+
+/* ── IRAN SCENARIO BOX ── */
+.iran-box{background:linear-gradient(135deg,#0f0a1a,#130d1e);border:1px solid rgba(167,139,250,.25);border-radius:8px;padding:22px 26px;margin-bottom:20px}
+.iran-title{font-size:12px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.iran-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.iran-side{padding:14px 16px;border-radius:6px}
+.iran-side.ctva-side{background:var(--ctva-dim);border:1px solid rgba(59,130,246,.2)}
+.iran-side.ntr-side{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2)}
+.iran-ticker{font-family:var(--mono);font-size:13px;font-weight:800;margin-bottom:8px}
+.iran-ticker.ctva{color:#93c5fd}
+.iran-ticker.ntr{color:#f87171}
+.iran-item{font-size:12px;color:var(--txt2);margin-bottom:5px;display:flex;gap:7px}
+.iran-item::before{content:'→';color:var(--txt3);flex-shrink:0}
+
+/* ── CATALYST TIMELINE ── */
+.cat-timeline{margin-bottom:20px}
+.cat-row{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid rgba(30,45,69,.4);align-items:flex-start}
+.cat-row:last-child{border-bottom:none}
+.cat-time{font-family:var(--mono);font-size:10px;color:var(--txt3);width:70px;flex-shrink:0;padding-top:2px}
+.cat-ticker-badge{font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;flex-shrink:0;margin-top:1px}
+.cat-ticker-badge.ctva{background:var(--ctva-dim);border:1px solid rgba(59,130,246,.3);color:#93c5fd}
+.cat-ticker-badge.ntr{background:var(--ntr-dim);border:1px solid rgba(34,197,94,.3);color:#86efac}
+.cat-ticker-badge.both{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3);color:#c4b5fd}
+.cat-body{flex:1}
+.cat-title{font-size:12.5px;font-weight:600;color:var(--txt);margin-bottom:2px}
+.cat-desc{font-size:11.5px;color:var(--txt2);line-height:1.4}
+.cat-impact{font-family:var(--mono);font-size:10px;color:var(--at);margin-top:3px}
+
+@media(max-width:800px){
+  .two-col,.pt-grid,.iran-grid{grid-template-columns:1fr}
+  .scorecard{grid-template-columns:1fr 1fr}
+  .trade-levels{grid-template-columns:1fr 1fr}
+  .hdr{padding:18px 18px}
+  .tcontent{padding:18px 18px}
+  .tabs-wrap{padding:0 18px}
+  .verdict-wrap{grid-template-columns:1fr}
+  .verdict-side.ctva-side{border-right:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <div class="hdr-label">Ag Sector — Portfolio Rotation Analysis</div>
+      <div class="vs-wrap">
+        <div class="co-block">
+          <div class="co-ticker ctva">CTVA</div>
+          <div class="co-name-sm">Corteva, Inc.</div>
+          <div class="co-price">~$78.00</div>
+        </div>
+        <div class="vs-pill">VS</div>
+        <div class="co-block">
+          <div class="co-ticker ntr">NTR</div>
+          <div class="co-name-sm">Nutrien Ltd.</div>
+          <div class="co-price">$70.13</div>
+        </div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="report-title">Ag Face-Off</div>
+      <div class="report-sub">Corteva vs. Nutrien — Rotation Trade Analysis</div>
+      <div class="report-date">May 25, 2026 | Sources: SEC 6-K/8-K filings, consensus</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ VERDICT BANNER ═══════════════════ -->
+<div class="verdict-wrap">
+  <div class="verdict-side ctva-side">
+    <div class="v-icon ctva-icon">📊</div>
+    <div class="v-text">
+      <div class="v-stance-label">Current Stance</div>
+      <div class="v-stance ctva-stance">HOLD / TRIM</div>
+      <div class="v-rationale">Fully priced at 21.5x fwd P/E and ~12.5x EV/EBITDA. Separation optionality is real but not obviously value-accretive given ~$350M costs and $100M dis-synergies. Seed quality is excellent but priced for perfection. Little margin of safety at current levels.</div>
+    </div>
+  </div>
+  <div class="verdict-side ntr-side">
+    <div class="v-icon ntr-icon">🌾</div>
+    <div class="v-text">
+      <div class="v-stance-label">Current Stance</div>
+      <div class="v-stance ntr-stance">BUY ON WEAKNESS</div>
+      <div class="v-rationale">Trades at ~7.3x EV/Adj EBITDA — a material discount to history and to the intrinsic value of the world's largest potash franchise. Iran/US deescalation is a legitimate near-term headwind on nitrogen via energy price softening. A pullback to ~$60–63 would represent a compelling entry with 2027 as the catalyst year.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SCORECARD BAND ═══════════════════ -->
+<div class="scorecard">
+  <div class="sc-cell">
+    <div class="sc-metric">Fwd EV/EBITDA</div>
+    <div class="sc-vals">
+      <div class="sc-val"><div class="sc-v-label c">CTVA</div><div class="sc-v-num c">12.5x</div></div>
+      <div class="sc-val"><div class="sc-v-label n">NTR</div><div class="sc-v-num n">6.9x</div></div>
+    </div>
+    <div class="sc-winner ntr">NTR cheaper</div>
+  </div>
+  <div class="sc-cell">
+    <div class="sc-metric">Fwd P/E</div>
+    <div class="sc-vals">
+      <div class="sc-val"><div class="sc-v-label c">CTVA</div><div class="sc-v-num c">21.5x</div></div>
+      <div class="sc-val"><div class="sc-v-label n">NTR</div><div class="sc-v-num n">~12x</div></div>
+    </div>
+    <div class="sc-winner ntr">NTR cheaper</div>
+  </div>
+  <div class="sc-cell">
+    <div class="sc-metric">Dividend Yield</div>
+    <div class="sc-vals">
+      <div class="sc-val"><div class="sc-v-label c">CTVA</div><div class="sc-v-num c">0.8%</div></div>
+      <div class="sc-val"><div class="sc-v-label n">NTR</div><div class="sc-v-num n">3.1%</div></div>
+    </div>
+    <div class="sc-winner ntr">NTR pays more</div>
+  </div>
+  <div class="sc-cell">
+    <div class="sc-metric">FCF Yield (2025A)</div>
+    <div class="sc-vals">
+      <div class="sc-val"><div class="sc-v-label c">CTVA</div><div class="sc-v-num c">5.5%</div></div>
+      <div class="sc-val"><div class="sc-v-label n">NTR</div><div class="sc-v-num n">6.2%</div></div>
+    </div>
+    <div class="sc-winner ntr">NTR better</div>
+  </div>
+</div>
+<div class="scorecard">
+  <div class="sc-cell">
+    <div class="sc-metric">EBITDA Margin</div>
+    <div class="sc-vals">
+      <div class="sc-val"><div class="sc-v-label c">CTVA</div><div class="sc-v-num c">22.1%</div></div>
+      <div class="sc-val"><div class="sc-v-label n">NTR</div><div class="sc-v-num n">22.5%</div></div>
+    </div>
+    <div class="sc-winner tie">Comparable</div>
+  </div>
+  <div class="sc-cell">
+    <div class="sc-metric">EBITDA Growth YoY</div>
+    <div class="sc-vals">
+      <div class="sc-val"><div class="sc-v-label c">CTVA</div><div class="sc-v-num c">+14%</div></div>
+      <div class="sc-val"><div class="sc-v-label n">NTR</div><div class="sc-v-num n">+13%</div></div>
+    </div>
+    <div class="sc-winner tie">Comparable</div>
+  </div>
+  <div class="sc-cell">
+    <div class="sc-metric">Net Debt / EBITDA</div>
+    <div class="sc-vals">
+      <div class="sc-val"><div class="sc-v-label c">CTVA</div><div class="sc-v-num c">0.6x</div></div>
+      <div class="sc-val"><div class="sc-v-label n">NTR</div><div class="sc-v-num n">1.7x</div></div>
+    </div>
+    <div class="sc-winner ctva">CTVA cleaner</div>
+  </div>
+  <div class="sc-cell">
+    <div class="sc-metric">Analyst Consensus PT</div>
+    <div class="sc-vals">
+      <div class="sc-val"><div class="sc-v-label c">CTVA</div><div class="sc-v-num c">$89</div></div>
+      <div class="sc-val"><div class="sc-v-label n">NTR</div><div class="sc-v-num n">$81</div></div>
+    </div>
+    <div class="sc-winner ntr">NTR +16% upside</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TABS ═══════════════════ -->
+<div class="tabs-wrap">
+  <nav class="tabs-nav">
+    <button class="tbtn active" onclick="showTab('overview',this)">Overview</button>
+    <button class="tbtn" onclick="showTab('financials',this)">Financials</button>
+    <button class="tbtn" onclick="showTab('valuation',this)">Valuation</button>
+    <button class="tbtn" onclick="showTab('putstakes',this)">Puts &amp; Takes</button>
+    <button class="tbtn" onclick="showTab('iran',this)">Iran Scenario</button>
+    <button class="tbtn" onclick="showTab('catalysts',this)">Catalysts</button>
+    <button class="tbtn" onclick="showTab('tradesetup',this)">Trade Setup</button>
+  </nav>
+</div>
+
+<!-- ═══════════════════ OVERVIEW TAB ═══════════════════ -->
+<div id="tab-overview" class="tpanel active">
+<div class="tcontent">
+
+  <div class="two-col">
+    <!-- CTVA Overview -->
+    <div class="card ctva-card">
+      <div class="ctitle ctva">CTVA — Corteva Inc.</div>
+      <p class="prose">Global pure-play agriculture. Two segments: <strong>Seed</strong> (57% of revenue, 26.6% EBITDA margin) and <strong>Crop Protection</strong> (43%, 18% margin). Pioneer brand is the dominant North American corn seed franchise. In October 2025 Corteva announced a separation into <strong>Vylor</strong> (seed/genetics, CEO Chuck Magro) and <strong>New Corteva</strong> (crop protection, CEO Luke Kissam) — targeted Q4 2026.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+        <span class="tag blue">Seed-led</span>
+        <span class="tag blue">IP moat</span>
+        <span class="tag blue">Separation Q4 '26</span>
+        <span class="tag blue">Royalty neutral '26</span>
+        <span class="tag amber">LatAm CP pressure</span>
+        <span class="tag amber">Premium valuation</span>
+      </div>
+      <div class="divider"></div>
+      <div class="kpi-grid" style="margin-bottom:0">
+        <div class="kpi ctva-kpi"><div class="kpi-label">Mkt Cap</div><div class="kpi-val" style="font-size:15px">~$53B</div><div class="kpi-sub">NYSE: CTVA</div></div>
+        <div class="kpi ctva-kpi"><div class="kpi-label">2025 Revenue</div><div class="kpi-val" style="font-size:15px">$17.4B</div><div class="kpi-sub">+3% YoY</div></div>
+        <div class="kpi ctva-kpi"><div class="kpi-label">2025 Op EBITDA</div><div class="kpi-val" style="font-size:15px">$3.85B</div><div class="kpi-sub">+14% YoY</div></div>
+        <div class="kpi ctva-kpi"><div class="kpi-label">2025 FCF</div><div class="kpi-val" style="font-size:15px">$2.9B</div><div class="kpi-sub">+69% YoY</div></div>
+      </div>
+    </div>
+
+    <!-- NTR Overview -->
+    <div class="card ntr-card">
+      <div class="ctitle ntr">NTR — Nutrien Ltd.</div>
+      <p class="prose">World's largest potash producer (~20% global capacity) and second-largest nitrogen producer. <strong>Three operating segments:</strong> Retail (Nutrien Ag Solutions, ~2,000 NA locations), Potash, and Nitrogen. Phosphate segment (~$382M EBITDA) under strategic review. Vertically integrated from mine to farm-gate retail — the only fully integrated ag input company at scale.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+        <span class="tag green">Potash leverage</span>
+        <span class="tag green">Retail moat</span>
+        <span class="tag green">3.1% yield</span>
+        <span class="tag green">Record volumes '25</span>
+        <span class="tag amber">Iran risk</span>
+        <span class="tag amber">Nat gas exposed</span>
+      </div>
+      <div class="divider"></div>
+      <div class="kpi-grid" style="margin-bottom:0">
+        <div class="kpi ntr-kpi"><div class="kpi-label">Mkt Cap</div><div class="kpi-val" style="font-size:15px">$33.7B</div><div class="kpi-sub">NYSE: NTR</div></div>
+        <div class="kpi ntr-kpi"><div class="kpi-label">2025 Revenue</div><div class="kpi-val" style="font-size:15px">$26.9B</div><div class="kpi-sub">+4% YoY</div></div>
+        <div class="kpi ntr-kpi"><div class="kpi-label">2025 Adj EBITDA</div><div class="kpi-val" style="font-size:15px">$6.05B</div><div class="kpi-sub">+13% YoY</div></div>
+        <div class="kpi ntr-kpi"><div class="kpi-label">2025 FCF</div><div class="kpi-val" style="font-size:15px">~$2.1B</div><div class="kpi-sub">+52% YoY</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business Model Comparison -->
+  <div class="card">
+    <div class="ctitle">Business Model Face-Off</div>
+    <table class="fo-table">
+      <thead><tr>
+        <th style="width:28%">Dimension</th>
+        <th class="center" style="width:30%">CTVA</th>
+        <th class="center" style="width:30%">NTR</th>
+        <th class="center" style="width:12%">Edge</th>
+      </tr></thead>
+      <tbody>
+        <tr class="section-hdr"><td colspan="4">Business Quality</td></tr>
+        <tr>
+          <td class="metric">Competitive moat</td>
+          <td class="ctva-td">Deep IP — Pioneer brand, trait portfolio, 8–9% R&D/sales</td>
+          <td class="ntr-td">Scale + lowest-cost potash mines + 2,000 retail locations</td>
+          <td class="winner-td"><span class="winner-badge tie">Both</span></td>
+        </tr>
+        <tr>
+          <td class="metric">Revenue predictability</td>
+          <td class="ctva-td">High — seed demand inelastic; farmer must replant</td>
+          <td class="ntr-td">Medium — fertilizer pricing cyclical; Retail dampens swings</td>
+          <td class="winner-td"><span class="winner-badge ctva">CTVA</span></td>
+        </tr>
+        <tr>
+          <td class="metric">Pricing power</td>
+          <td class="ctva-td">Strong in Seed; recovering in CP post-generics glut</td>
+          <td class="ntr-td">Commodity price-taker (potash, N); Retail proprietary products growing</td>
+          <td class="winner-td"><span class="winner-badge ctva">CTVA</span></td>
+        </tr>
+        <tr>
+          <td class="metric">Earnings cyclicality</td>
+          <td class="ctva-td">Low-medium; CP more cyclical than Seed</td>
+          <td class="ntr-td">High — potash EPS swung from $13.19 (2022) to $3.47 (2024)</td>
+          <td class="winner-td"><span class="winner-badge ctva">CTVA</span></td>
+        </tr>
+        <tr>
+          <td class="metric">Margin profile</td>
+          <td class="ctva-td">22.1% EBITDA; Seed at 26.6%, expanding</td>
+          <td class="ntr-td">22.5% EBITDA; Potash 63% gross margin; Retail lower but stable</td>
+          <td class="winner-td"><span class="winner-badge tie">Comparable</span></td>
+        </tr>
+        <tr class="section-hdr"><td colspan="4">Capital & Returns</td></tr>
+        <tr>
+          <td class="metric">CapEx intensity</td>
+          <td class="ctva-td">~3.5% of sales (~$620M) — R&D-heavy, asset-light</td>
+          <td class="ntr-td">~7.4% of sales (~$2.0B) — mine sustaining + brownfields</td>
+          <td class="winner-td"><span class="winner-badge ctva">CTVA</span></td>
+        </tr>
+        <tr>
+          <td class="metric">FCF conversion</td>
+          <td class="ctva-td">75% (FCF/Op EBITDA) — strong and improving</td>
+          <td class="ntr-td">35% — CapEx and working capital intensive</td>
+          <td class="winner-td"><span class="winner-badge ctva">CTVA</span></td>
+        </tr>
+        <tr>
+          <td class="metric">Dividend policy</td>
+          <td class="ctva-td">$0.65/share, 0.8% yield — modest; payout ~20%</td>
+          <td class="ntr-td">$2.20/share, 3.1% yield — +36% since 2018; well-covered</td>
+          <td class="winner-td"><span class="winner-badge ntr">NTR</span></td>
+        </tr>
+        <tr>
+          <td class="metric">Balance sheet</td>
+          <td class="ctva-td">Net debt ~$2.5B; 0.6x Net D/EBITDA. Note: $1.5B pension contrib + $610M Bayer payment in 2026</td>
+          <td class="ntr-td">Net debt ~$10B; 1.7x Net D/EBITDA. Investment grade; manageable</td>
+          <td class="winner-td"><span class="winner-badge ctva">CTVA</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════ FINANCIALS TAB ═══════════════════ -->
+<div id="tab-financials" class="tpanel">
+<div class="tcontent">
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ctitle ctva">CTVA — Revenue & EBITDA History</div>
+      <div class="chart-wrap tall"><canvas id="ctvaFinChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle ntr">NTR — Revenue & Adj EBITDA History</div>
+      <div class="chart-wrap tall"><canvas id="ntrFinChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ctitle ctva">CTVA — Segment EBITDA Breakdown (2025A)</div>
+      <div class="chart-wrap"><canvas id="ctvaSegChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle ntr">NTR — Segment EBITDA Breakdown (2025A)</div>
+      <div class="chart-wrap"><canvas id="ntrSegChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Key Financial Metrics — Side by Side</div>
+    <table class="fo-table">
+      <thead><tr>
+        <th>Metric</th>
+        <th class="center">CTVA 2024A</th>
+        <th class="center">CTVA 2025A</th>
+        <th class="center">CTVA 2026E</th>
+        <th class="center">NTR 2024A</th>
+        <th class="center">NTR 2025A</th>
+        <th class="center">NTR 2026E</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="metric">Revenue ($B)</td>
+          <td class="ctva-td">$16.9B</td><td class="ctva-td">$17.4B</td><td class="ctva-td">~$18.1B</td>
+          <td class="ntr-td">$26.0B</td><td class="ntr-td">$26.9B</td><td class="ntr-td">~$27.5B</td>
+        </tr>
+        <tr>
+          <td class="metric">Adj EBITDA ($B)</td>
+          <td class="ctva-td">$3.39B</td><td class="ctva-td">$3.85B</td><td class="ctva-td">$4.1B (mid)</td>
+          <td class="ntr-td">$5.36B</td><td class="ntr-td">$6.05B</td><td class="ntr-td">~$6.3B</td>
+        </tr>
+        <tr>
+          <td class="metric">EBITDA Margin</td>
+          <td class="ctva-td">20.0%</td><td class="ctva-td">22.1%</td><td class="ctva-td">~23%</td>
+          <td class="ntr-td">20.6%</td><td class="ntr-td">22.5%</td><td class="ntr-td">~23%</td>
+        </tr>
+        <tr>
+          <td class="metric">Adj EPS</td>
+          <td class="ctva-td">$2.57</td><td class="ctva-td">$3.34</td><td class="ctva-td">$3.62 cons.</td>
+          <td class="ntr-td">$3.47</td><td class="ntr-td">$4.56</td><td class="ntr-td">~$5.50–6.50</td>
+        </tr>
+        <tr>
+          <td class="metric">Free Cash Flow ($B)</td>
+          <td class="ctva-td">$1.7B</td><td class="ctva-td">$2.9B</td><td class="ctva-td">~$3.0B+</td>
+          <td class="ntr-td">~$1.4B</td><td class="ntr-td">~$2.1B</td><td class="ntr-td">~$2.5B</td>
+        </tr>
+        <tr>
+          <td class="metric">YoY EBITDA growth</td>
+          <td class="ctva-td">0%</td><td class="ctva-td">+14%</td><td class="ctva-td">+7%</td>
+          <td class="ntr-td">-12%</td><td class="ntr-td">+13%</td><td class="ntr-td">+4%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ctitle">EPS Trajectory Comparison</div>
+      <div class="chart-wrap tall"><canvas id="epsChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">FCF Generation ($B)</div>
+      <div class="chart-wrap tall"><canvas id="fcfChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="caution-box">
+    <div class="caution-icon">⚠️</div>
+    <div class="caution-body">
+      <div class="caution-title">Key 2026 CTVA Cash Flow Headwinds</div>
+      <div class="caution-text">Two significant 2026 outflows are worth flagging as they are not reflected in operating EBITDA guidance but will impact balance sheet: <strong>$1.5B pre-tax pension contribution</strong> (by July 31, 2026) to the principal U.S. pension plan, and <strong>$610M Bayer resolution payment</strong> already paid in Q1 2026. These items collectively increase net debt towards ~$4B before FCF generation normalises. Separation costs of ~$350M are an additional 2026 drag.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════ VALUATION TAB ═══════════════════ -->
+<div id="tab-valuation" class="tpanel">
+<div class="tcontent">
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ctitle ctva">CTVA — Valuation Dashboard</div>
+      <div class="kpi-grid">
+        <div class="kpi ctva-kpi"><div class="kpi-label">Stock Price</div><div class="kpi-val">~$78</div><div class="kpi-sub">NYSE: CTVA</div></div>
+        <div class="kpi ctva-kpi"><div class="kpi-label">Fwd P/E</div><div class="kpi-val">21.5x</div><div class="kpi-sub">2026E $3.62</div></div>
+        <div class="kpi ctva-kpi"><div class="kpi-label">EV/EBITDA</div><div class="kpi-val">12.5x</div><div class="kpi-sub">2026E fwd</div></div>
+        <div class="kpi ctva-kpi"><div class="kpi-label">P/FCF</div><div class="kpi-val">~18x</div><div class="kpi-sub">2025A $2.9B</div></div>
+        <div class="kpi ctva-kpi"><div class="kpi-label">Div Yield</div><div class="kpi-val">0.8%</div><div class="kpi-sub">$0.65/share</div></div>
+        <div class="kpi ctva-kpi"><div class="kpi-label">Avg PT</div><div class="kpi-val">$89</div><div class="kpi-sub">+14% upside</div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="ctvaMultChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle ntr">NTR — Valuation Dashboard</div>
+      <div class="kpi-grid">
+        <div class="kpi ntr-kpi"><div class="kpi-label">Stock Price</div><div class="kpi-val">$70.13</div><div class="kpi-sub">NYSE: NTR</div></div>
+        <div class="kpi ntr-kpi"><div class="kpi-label">Fwd P/E</div><div class="kpi-val">~12x</div><div class="kpi-sub">2026E ~$5.90E</div></div>
+        <div class="kpi ntr-kpi"><div class="kpi-label">EV/EBITDA</div><div class="kpi-val">6.9x</div><div class="kpi-sub">2026E fwd</div></div>
+        <div class="kpi ntr-kpi"><div class="kpi-label">P/FCF</div><div class="kpi-val">~14x</div><div class="kpi-sub">2025A ~$2.1B</div></div>
+        <div class="kpi ntr-kpi"><div class="kpi-label">Div Yield</div><div class="kpi-val">3.1%</div><div class="kpi-sub">$2.20/share</div></div>
+        <div class="kpi ntr-kpi"><div class="kpi-label">Avg PT</div><div class="kpi-val">$81</div><div class="kpi-sub">+16% upside</div></div>
+      </div>
+      <div class="chart-wrap"><canvas id="ntrMultChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle purple">EV/EBITDA Comparison vs. Peers</div>
+    <div class="chart-wrap tall"><canvas id="peerMultChart"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Valuation Summary — Where Each Name Is Priced</div>
+    <table class="fo-table">
+      <thead><tr>
+        <th style="width:28%">Multiple / Framework</th>
+        <th class="center" style="width:24%">CTVA</th>
+        <th class="center" style="width:24%">NTR</th>
+        <th style="width:24%">Commentary</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="metric">Forward P/E (2026E)</td>
+          <td class="ctva-td">21.5x</td>
+          <td class="ntr-td">~12x</td>
+          <td style="font-size:11.5px;color:var(--txt2)">CTVA at a ~10-turn premium reflects quality seed business and separation optionality. NTR depressed by commodity price cycle trough</td>
+        </tr>
+        <tr>
+          <td class="metric">EV/Adj EBITDA (fwd)</td>
+          <td class="ctva-td">~12.5x</td>
+          <td class="ntr-td">~6.9x</td>
+          <td style="font-size:11.5px;color:var(--txt2)">NTR trades well below its 5-yr sector median of 10.6x. CTVA trades in line with specialty ag/chemicals premium names</td>
+        </tr>
+        <tr>
+          <td class="metric">Price / FCF</td>
+          <td class="ctva-td">~18x</td>
+          <td class="ntr-td">~14x</td>
+          <td style="font-size:11.5px;color:var(--txt2)">CTVA benefits from high FCF conversion (75%). NTR CapEx ~$2B/yr limits FCF despite large EBITDA base</td>
+        </tr>
+        <tr>
+          <td class="metric">Dividend Yield</td>
+          <td class="ctva-td">0.8%</td>
+          <td class="ntr-td">3.1%</td>
+          <td style="font-size:11.5px;color:var(--txt2)">NTR pays you to wait. CTVA's low yield reflects reinvestment/buyback philosophy, reasonable but not income-generating</td>
+        </tr>
+        <tr>
+          <td class="metric">DCF fair value range</td>
+          <td class="ctva-td">$75–90 (base $82)</td>
+          <td class="ntr-td">$48–117 (base $81)</td>
+          <td style="font-size:11.5px;color:var(--txt2)">CTVA DCF confirms near fair-value; optionality in royalty ramp and SOTP. NTR wide range reflects potash price sensitivity</td>
+        </tr>
+        <tr>
+          <td class="metric">vs. Historical EV/EBITDA</td>
+          <td class="ctva-td">~In-line</td>
+          <td class="ntr-td">~30% discount to 5yr median</td>
+          <td style="font-size:11.5px;color:var(--txt2)"><strong>This is the core NTR thesis</strong> — trading at a large discount to intrinsic/historical value assuming any mean reversion in potash</td>
+        </tr>
+        <tr>
+          <td class="metric">SOTP / Sum-of-parts</td>
+          <td class="ctva-td">Vylor 14–16x + New Corteva 10–12x → $65–75/sh clean. Limited re-rating upside vs current</td>
+          <td class="ntr-td">Potash at 10x + N at 7x + Retail at 8x → ~$85–95/sh in normalized environment</td>
+          <td style="font-size:11.5px;color:var(--txt2)">NTR SOTP more compelling given sector depressed multiples</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="caution-box">
+    <div class="caution-icon">💡</div>
+    <div class="caution-body">
+      <div class="caution-title">Key Valuation Insight: The CTVA Separation Math</div>
+      <div class="caution-text">The CTVA separation argument (<em>~$51–58B combined SOTP at mid-range</em>) barely exceeds the current EV of ~$55B once you strip out ~$350M separation costs, ~$100M of ongoing dis-synergies, and the dis-synergy NPV. The real option is that <strong>Vylor</strong>, as a pure-play seed genetics compounder, could trade at 15–18x EBITDA (like AgChem innovators globally) rather than the current 12–13x blended. But execution risk is real and the market has arguably already begun pricing this in. The bear case is that New Corteva (CP) re-rates to 9–10x — <em>not incrementally better</em> vs. current blended.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════ PUTS & TAKES TAB ═══════════════════ -->
+<div id="tab-putstakes" class="tpanel">
+<div class="tcontent">
+
+  <div class="pt-grid">
+    <!-- CTVA Puts & Takes -->
+    <div class="pt-card">
+      <div class="pt-hdr">
+        <div class="pt-ticker ctva">CTVA</div>
+        <div style="font-size:11px;color:var(--txt2)">Corteva, Inc.</div>
+      </div>
+
+      <div class="pt-section">
+        <div class="pt-section-hdr takes">Takes (Bull Case)</div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Q4 2026 Separation — SOTP re-rating:</strong> Vylor as a pure-play seed/genetics business could attract 15–18x EV/EBITDA vs. blended 12.5x today. Sep 15 Investor Day should crystallize sum-of-parts and act as a re-rating catalyst.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Royalty neutrality achieved 2 years early:</strong> Bayer resolution eliminates net royalty expense in 2026, adding ~$300–500M to P&amp;L annually. The full year benefit flows in 2027+, meaningfully expanding Seed margins towards 28–30%.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Triple-stack corn trait out-licensing (~2027):</strong> Represents a new, asset-light revenue stream that could contribute $200M+ by 2028 and ramp towards $1B royalty income by 2035. Not priced in by consensus.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>FCF ramp continues:</strong> 2025 FCF of $2.9B (+69% YoY) reflects the structural improvement in the business. Management guiding ~$500M buybacks in H1 2026 and the dividend is covered 4x.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>CP pricing stabilization:</strong> Chinese generic supply tightening per Q1 2026 management commentary. New products and biologicals delivering double-digit volume growth. CP margins on path to 20%+ as New Corteva.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Strong Q1 2026 momentum:</strong> +11% revenue, +21% EBITDA, +33% EPS in Q1 2026. Guidance reaffirmed. Broad-based with all regions growing.</div></div>
+      </div>
+
+      <div class="pt-section">
+        <div class="pt-section-hdr puts">Puts (Bear Case)</div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>Fully priced — limited margin of safety:</strong> At 21.5x fwd P/E and 12.5x EV/EBITDA, the stock prices in a successful separation, royalty benefit, and continued EBITDA growth. Any miss or delay in the separation narrative = multiple compression.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>Separation could be value-neutral to destructive:</strong> ~$350M one-time costs, ~$100M ongoing dis-synergies, dual management distraction during a critical operating year. If New Corteva trades at 9–10x (generic CP comps), not 11–12x, the math breaks down.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>$2.1B+ balance sheet outflows in 2026:</strong> $1.5B pension contribution + $610M Bayer payment = meaningful cash drain not visible in EBITDA. Net debt moves back towards $4B before FCF recovery normalizes.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>LatAm CP pricing overhang persists:</strong> Brazilian generic competition from China remains a structural headwind. No visible floor yet in 2026. CP EBITDA margins at 18% vs. Seed at 26.6% — the "lesser" business is ~43% of revenue.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>Corn-to-soybean acreage shift risk (US 2026):</strong> Any meaningful shift away from corn in North America disproportionately impacts the highest-margin Pioneer branded corn seed volumes.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>PFAS/legacy environmental tail risk:</strong> Corteva retains indemnification obligations for certain DuPont environmental liabilities post-DowDuPont separation. PFAS litigation quantum uncertain.</div></div>
+      </div>
+    </div>
+
+    <!-- NTR Puts & Takes -->
+    <div class="pt-card">
+      <div class="pt-hdr">
+        <div class="pt-ticker ntr">NTR</div>
+        <div style="font-size:11px;color:var(--txt2)">Nutrien Ltd.</div>
+      </div>
+
+      <div class="pt-section">
+        <div class="pt-section-hdr takes">Takes (Bull Case)</div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Potash price recovery is the mega-driver:</strong> Every $25/t increase in realized potash price = +$280M adj EBITDA and +$0.45 adj EPS (+7.5% on current base). Prices peaked at ~$520/t in 2022 and remain near trough at ~$220–240/t NTR net. Even a partial recovery to $280/t adds ~$3/share in EPS.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Deep value vs. history:</strong> NTR at 6.9x fwd EV/EBITDA represents a ~35% discount to its 5-year sector median of 10.6x. The world's largest potash franchise with unmatched scale should not trade at a discount to replacement cost.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>4th consecutive year of potash demand growth:</strong> 74–77Mt expected globally in 2026. "Trend-line demand is testing existing supply chain capabilities" (CEO, Feb 2026). Structural tightening with limited new supply additions in the 2024–2028 window.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Record operational performance:</strong> Ammonia operating rate 92% (vs 88% in 2024); record potash sales volumes of 14.25Mt in 2025; mine automation reaching 49% of ore tonnes. Cost reductions achieved ahead of target.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Phosphate strategic review upside:</strong> $382M EBITDA segment under review for sale/restructuring. A clean exit at even 6–7x EBITDA = ~$2.3–2.7B proceeds — over 6% of current market cap. Not priced in.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>3.1% dividend + buyback = tangible return while you wait:</strong> $2.20/share dividend covered by earnings; 5% NCIB authorization (~$1.7B). You get paid to own the optionality on potash recovery.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>North American nitrogen cost advantage:</strong> Henry Hub nat gas at ~$3.5/MMBtu vs. European TTF ($10–15+). NTR's NA-based nitrogen plants structurally advantaged vs. global competition. Trinidad/New Madrid exits improve consolidated margin profile.</div></div>
+      </div>
+
+      <div class="pt-section">
+        <div class="pt-section-hdr puts">Puts (Bear Case)</div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>Iran/US deescalation = near-term nitrogen headwind:</strong> Easing of Iranian sanctions would allow Iran (one of the world's largest urea producers) to re-enter global markets. Combined with China removing urea export restrictions, could materially soften nitrogen pricing. $1/MMBtu nat gas move = ±$180M EBITDA.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>Potash price recovery timeline is uncertain:</strong> Belarus/Russia volumes still partially constrained by sanctions but could ease on any geopolitical normalization. China and India contract negotiations remain unpredictable. Potash cycle timing is notoriously difficult to call.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>High absolute leverage ($10B net debt):</strong> While 1.7x Net D/EBITDA is manageable and investment-grade, rising rates or a potash price downturn would pressure coverage metrics and could lead to dividend questions.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>US tariffs on Canadian potash (trade policy risk):</strong> Canpotex markets Canadian potash to the US market. Any escalation in US-Canada trade tensions (tariffs on fertilizers) would be a direct hit to realized pricing and volumes.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>Brazil Retail complexity:</strong> Brazil has historically been a drag due to FX derivatives losses ($220M in 2024). While improving, it remains an operational complexity and margin headwind within the Retail segment.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div><strong>High CapEx limits FCF yield:</strong> $2.0B annual CapEx means FCF of ~$2.1B on $6B EBITDA = only 35% conversion. This constrains buyback capacity relative to peers like CF Industries which are much more capital-light.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════ IRAN SCENARIO TAB ═══════════════════ -->
+<div id="tab-iran" class="tpanel">
+<div class="tcontent">
+
+  <div class="iran-box">
+    <div class="iran-title">🕊️ Iran/US Deescalation — Scenario Analysis for Agriculture Names</div>
+    <p class="prose" style="margin-bottom:14px">A normalization of US-Iran relations (lifting of sanctions, resumption of Iranian oil/gas exports) would have meaningful but differentiated impacts on NTR and CTVA. The transmission mechanism runs primarily through <strong>global nitrogen markets</strong> — Iran is one of the world's largest ammonia and urea exporters and has been largely sidelined since 2018 sanctions. The secondary effect is <strong>energy price deflation</strong> (lower nat gas globally) which cuts both ways.</p>
+    <div class="iran-grid">
+      <div class="iran-side ctva-side">
+        <div class="iran-ticker ctva">CTVA — Broadly Neutral to Mildly Positive</div>
+        <div class="iran-item">Iran deescalation has limited direct read-through to seed economics — farmer demand for Pioneer seeds is driven by technology, not input cost structure</div>
+        <div class="iran-item">Lower global energy prices = lower farmer input costs = higher farmer margins = slightly better demand for premium seed and CP technology</div>
+        <div class="iran-item">Lower nitrogen costs reduce herbicide/insecticide feedstock costs marginally — small CP COGS tailwind</div>
+        <div class="iran-item">No meaningful impact on corn/soy acreage decisions in North America or Latin America</div>
+        <div class="iran-item">The Seed segment (57% of revenue, ~68% of EBITDA) is essentially uncorrelated with nitrogen markets</div>
+        <div style="margin-top:10px;padding:8px 10px;background:rgba(59,130,246,.08);border-radius:4px;border:1px solid rgba(59,130,246,.2)">
+          <div style="font-family:var(--mono);font-size:10px;color:#93c5fd;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px">CTVA Net Impact</div>
+          <div style="font-size:12.5px;color:var(--txt)"><strong>Neutral to +1–2% EPS</strong> — CTVA is largely a beneficiary of lower input costs; no material negative</div>
+        </div>
+      </div>
+      <div class="iran-side ntr-side">
+        <div class="iran-ticker ntr">NTR — Meaningful Near-Term Headwind</div>
+        <div class="iran-item">Iran is a top-5 global ammonia/urea producer with ~10–12Mt of annual capacity. Re-entry to global markets = incremental nitrogen supply of 5–8Mt — enough to move global urea prices materially</div>
+        <div class="iran-item">NTR Nitrogen EBITDA sensitivity: every $25/t fall in urea price = -$65M EBITDA / -$0.10 EPS. A full Iran re-entry scenario could move urea prices down $40–60/t = -$100–160M EBITDA hit to NTR</div>
+        <div class="iran-item">Global energy price decline (via Iranian oil) = lower Henry Hub nat gas, which partially offsets nitrogen price decline (lower COGS). Net impact likely still negative as volume effect dominates</div>
+        <div class="iran-item">Potash is NOT directly affected by Iran — potash supply is driven by Belarus/Russia/Canada/Germany dynamics, not the Middle East</div>
+        <div class="iran-item">Retail (Nutrien Ag Solutions) would benefit from lower fertilizer costs → higher farmer margins → more discretionary crop input spending</div>
+        <div style="margin-top:10px;padding:8px 10px;background:rgba(239,68,68,.08);border-radius:4px;border:1px solid rgba(239,68,68,.2)">
+          <div style="font-family:var(--mono);font-size:10px;color:#f87171;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px">NTR Net Impact</div>
+          <div style="font-size:12.5px;color:var(--txt)"><strong>-3% to -8% EPS</strong> headwind in the near term. A $50–60/t move lower in urea = ~-$130–160M EBITDA or ~$0.20–0.25 adj EPS. Plus sentiment-driven multiple compression</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle purple">Quantified Iran Deescalation Scenarios for NTR</div>
+    <table class="fo-table">
+      <thead><tr>
+        <th>Scenario</th>
+        <th class="center">Probability</th>
+        <th class="center">Urea Price Impact</th>
+        <th class="center">NTR EBITDA Impact</th>
+        <th class="center">NTR EPS Impact</th>
+        <th class="center">Potential NTR Stock Move</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="scenario-label bear">Talks collapse</span><div style="font-size:11px;color:var(--txt2);margin-top:3px">No deal — sanctions remain; Iran barred from markets</div></td>
+          <td style="text-align:center;font-family:var(--mono);color:var(--at)">35%</td>
+          <td style="text-align:center;font-family:var(--mono);color:#86efac">Flat to +$10/t</td>
+          <td style="text-align:center;font-family:var(--mono);color:#86efac">+$0 to +$25M</td>
+          <td style="text-align:center;font-family:var(--mono);color:#86efac">+$0 to +$0.04</td>
+          <td style="text-align:center;font-family:var(--mono);color:#86efac">+$2–5 (relief rally)</td>
+        </tr>
+        <tr>
+          <td><span class="scenario-label base">Phased deal — limited volumes</span><div style="font-size:11px;color:var(--txt2);margin-top:3px">Iran exports 3–5Mt N over 12–18 months; oil focus, not gas</div></td>
+          <td style="text-align:center;font-family:var(--mono);color:var(--at)">40%</td>
+          <td style="text-align:center;font-family:var(--mono);color:#f87171">-$20 to -$35/t</td>
+          <td style="text-align:center;font-family:var(--mono);color:#f87171">-$50 to -$90M</td>
+          <td style="text-align:center;font-family:var(--mono);color:#f87171">-$0.08 to -$0.15</td>
+          <td style="text-align:center;font-family:var(--mono);color:#f87171">-$3–7 (manageable)</td>
+        </tr>
+        <tr>
+          <td><span class="scenario-label bear">Full sanctions removal</span><div style="font-size:11px;color:var(--txt2);margin-top:3px">Iran at full export capacity within 6–12 months; 10–12Mt N added</div></td>
+          <td style="text-align:center;font-family:var(--mono);color:var(--at)">25%</td>
+          <td style="text-align:center;font-family:var(--mono);color:#f87171">-$50 to -$70/t</td>
+          <td style="text-align:center;font-family:var(--mono);color:#f87171">-$130 to -$185M</td>
+          <td style="text-align:center;font-family:var(--mono);color:#f87171">-$0.21 to -$0.30</td>
+          <td style="text-align:center;font-family:var(--mono);color:#f87171">-$7–12 (sentiment-led)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="ctitle purple">Why NTR's Iran Sensitivity Is Manageable — The Bear Case Counter</div>
+    <p class="prose">The market's reaction to an Iran deal in NTR is likely to be <em>sentiment-driven and oversized relative to fundamentals</em>. Three important mitigants:</p>
+    <div class="pt-section">
+      <div class="pt-item"><div class="pt-dot take"></div><div><strong>Potash is Iran-immune.</strong> Iran produces no meaningful potash. NTR's 37% EBITDA contribution from Potash is entirely unaffected. Any sell-off that prices in nitrogen risk without adjusting for the potash floor is likely to overshoot on the downside.</div></div>
+      <div class="pt-item"><div class="pt-dot take"></div><div><strong>Lower nat gas = partially offsetting NTR tailwind.</strong> Iranian gas re-entering global markets structurally lowers LNG/nat gas prices. NTR's NA nitrogen plants operate on Henry Hub, already globally cheap. The net effect on NA nitrogen economics is smaller than headline Iran capacity suggests.</div></div>
+      <div class="pt-item"><div class="pt-dot take"></div><div><strong>Retail segment acts as a shock absorber.</strong> Lower fertilizer prices benefit downstream farmer economics, driving higher discretionary crop input spending through Nutrien Ag Solutions. This is a partial natural hedge built into the integrated model.</div></div>
+      <div class="pt-item"><div class="pt-dot take"></div><div><strong>$60–63 would be the opportunity.</strong> The full-bear Iran scenario (Iran at full capacity, -$10 to NTR stock from $70 = ~$60–63) would represent just 1.1–1.2x book value and ~10x trough earnings. At that level, you are buying the potash franchise essentially for free.</div></div>
+    </div>
+  </div>
+
+  <div class="caution-box">
+    <div class="caution-icon">🎯</div>
+    <div class="caution-body">
+      <div class="caution-title">The Rotation Logic — Our View</div>
+      <div class="caution-text">Your instinct is directionally correct. CTVA is near fair value with execution risk on the separation and limited margin of safety. NTR offers more potential reward per unit of risk over a 12–18 month horizon, with the 3.1% dividend providing a meaningful carry advantage. <strong>The trade: hold CTVA into the September 15 Investor Day (separation valuation catalyst), then rotate into NTR on Iran-driven weakness</strong>. A target entry in the <strong>$60–65 range</strong> on NTR (versus $70 today) would represent a compelling risk-adjusted entry — buying the world's largest potash franchise at trough cycle multiples with a recovery thesis intact for 2027.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════ CATALYSTS TAB ═══════════════════ -->
+<div id="tab-catalysts" class="tpanel">
+<div class="tcontent">
+
+  <div class="card">
+    <div class="ctitle">Catalyst Calendar — Next 18 Months</div>
+    <div class="cat-timeline">
+
+      <div class="cat-row">
+        <div class="cat-time">Jun–Jul '26</div>
+        <div class="cat-ticker-badge ctva">CTVA</div>
+        <div class="cat-body">
+          <div class="cat-title">$1.5B Pension Contribution Due</div>
+          <div class="cat-desc">By July 31, 2026 — pre-tax contribution to US principal pension plan. Non-recurring but significant balance sheet impact. Market likely already anticipating; minimal incremental negative unless broader cash concerns emerge.</div>
+          <div class="cat-impact">Impact: Watch net debt trajectory; mildly negative if broader market sentiment weak</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-time">Jul 30 '26</div>
+        <div class="cat-ticker-badge ctva">CTVA</div>
+        <div class="cat-body">
+          <div class="cat-title">Q2 2026 Earnings</div>
+          <div class="cat-desc">Key test of whether the strong Q1 2026 momentum continues into H2. Analysts watching: North America corn season yields, LatAm CP pricing trends, separation progress update.</div>
+          <div class="cat-impact">Bull trigger: Organic growth acceleration, guidance raise / Bear: FX headwinds, LatAm CP miss</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-time">Aug '26</div>
+        <div class="cat-ticker-badge ntr">NTR</div>
+        <div class="cat-body">
+          <div class="cat-title">NTR Q2 2026 Earnings (Seasonally Strongest Quarter)</div>
+          <div class="cat-desc">Q2 is NTR's peak quarter (North American planting season). Key focus: potash pricing realization vs. guidance, nitrogen margins post-Iran headlines, Retail gross margin per tonne, Phosphate strategic review update.</div>
+          <div class="cat-impact">+$280M EBITDA for every $25/t potash beat vs. guide assumptions</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-time">Sep 15 '26</div>
+        <div class="cat-ticker-badge ctva">CTVA</div>
+        <div class="cat-body">
+          <div class="cat-title">Vylor + New Corteva Investor Day</div>
+          <div class="cat-desc">Management to formalize sum-of-parts valuation framework. Separate financial targets, margin profiles, and capital allocation frameworks for each entity. This is the most important single catalyst for CTVA in 2026 — could re-rate or disappoint depending on disclosed financials.</div>
+          <div class="cat-impact">HIGH impact event. Bull: Vylor at 15–18x EBITDA guidance implies $90–100+ for CTVA / Bear: Dis-synergies larger than expected, CP valued at 9–10x → $70–75 fair value</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-time">Q3–Q4 '26</div>
+        <div class="cat-ticker-badge ntr">NTR</div>
+        <div class="cat-body">
+          <div class="cat-title">China / India Potash Contract Renewals</div>
+          <div class="cat-desc">Annual benchmark-setting events for global potash pricing. China contract typically Q1–Q2, India Q2–Q3. If Q4 renewals come in above $250/t for China, it signals a pricing recovery cycle beginning and is a material NTR positive.</div>
+          <div class="cat-impact">Benchmark $250/t+ = strong upside catalyst. Below $220/t = incremental bearish</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-time">Q4 '26</div>
+        <div class="cat-ticker-badge ctva">CTVA</div>
+        <div class="cat-body">
+          <div class="cat-title">Corteva Separation Completes — Vylor + New Corteva Trade Independently</div>
+          <div class="cat-desc">The key execution milestone. If completed on time and on budget, re-rating of Vylor as a pure-play seed compounder will be the story. First trading day prices for each stub will define whether the SOTP thesis is validated.</div>
+          <div class="cat-impact">Resolution of the biggest risk overhang. Market reaction to each stub will be decisive for whether current CTVA holders benefit</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-time">2026 Ongoing</div>
+        <div class="cat-ticker-badge ntr">NTR</div>
+        <div class="cat-body">
+          <div class="cat-title">Phosphate Strategic Decision</div>
+          <div class="cat-desc">Strategic review initiated Nov 2025 — sale, partnership, or reconfiguration. At ~$382M EBITDA, a 6–7x deal would generate $2.3–2.7B+ proceeds. Removing a low-margin, capital-intensive segment would improve NTR's quality metrics and free up capital.</div>
+          <div class="cat-impact">Potential $4–6/share value unlock if clean exit; accretive to multiple even at 6x</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-time">Early 2027</div>
+        <div class="cat-ticker-badge ctva">CTVA</div>
+        <div class="cat-body">
+          <div class="cat-title">Triple-Stack Corn Trait Out-Licensing Revenue Begins</div>
+          <div class="cat-desc">Accelerated ~5 years vs. original plan. First licensing revenues from triple-stack corn traits (insect resistance + herbicide tolerance package) would be a material new P&amp;L line for Vylor. Asset-light, high-margin royalty income with growing pathway to $1B by 2035.</div>
+          <div class="cat-impact">First material revenues could add $0.15–0.30 EPS incremental for Vylor; longer-term $1B target represents ~40% of current EPS</div>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-time">2027+</div>
+        <div class="cat-ticker-badge ntr">NTR</div>
+        <div class="cat-body">
+          <div class="cat-title">Potash Cycle Recovery — The 2027 Thesis</div>
+          <div class="cat-desc">The core NTR bull case. With 4 consecutive years of demand growth, limited new supply, and potential for Belarus/Russia supply disruptions continuing, the market balance tightens towards 2027. A recovery to $270–300/t benchmark from current ~$240/t = +$3–5 adj EPS and potential re-rating to 8–10x EV/EBITDA.</div>
+          <div class="cat-impact">Bull scenario: ~$90–110 NTR in 12–24 months. This is the primary reason to own NTR into 2027.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════ TRADE SETUP TAB ═══════════════════ -->
+<div id="tab-tradesetup" class="tpanel">
+<div class="tcontent">
+
+  <div class="trade-box">
+    <div class="trade-box-title">▶ Proposed Trade — CTVA → NTR Rotation</div>
+    <p class="prose" style="margin-bottom:16px">The rotation case is sound but timing is key. <strong>Two-step approach recommended:</strong> (1) Hold CTVA into the September 15 Investor Day to capture the separation catalyst optionality, then trim on any re-rating pop. (2) Use Iran-driven NTR weakness as the entry point — target $60–65 on NTR before initiating a full position.</p>
+    <div class="trade-levels">
+      <div class="tl-cell">
+        <div class="tl-label">NTR Current</div>
+        <div class="tl-val">$70.13</div>
+        <div class="tl-sub">Spot price</div>
+      </div>
+      <div class="tl-cell">
+        <div class="tl-label">Ideal Entry Range</div>
+        <div class="tl-val">$60–65</div>
+        <div class="tl-sub">Iran-driven pullback</div>
+      </div>
+      <div class="tl-cell">
+        <div class="tl-label">12-Month Base PT</div>
+        <div class="tl-val">$81–90</div>
+        <div class="tl-sub">Cons. $81, bull $90+</div>
+      </div>
+      <div class="tl-cell">
+        <div class="tl-label">Return at Entry</div>
+        <div class="tl-val">+25–50%</div>
+        <div class="tl-sub">+3.1% yield carry</div>
+      </div>
+    </div>
+    <p class="prose">At $60–63, NTR would trade at ~<strong>6x fwd EV/EBITDA</strong> — historically the trough multiple for the stock and consistent with buying the world's most valuable potash franchise at near-replacement cost. You collect a 3.5%+ dividend yield at that entry while waiting for the 2027 potash recovery cycle.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ctitle ctva">CTVA — Exit Strategy</div>
+      <div class="pt-section">
+        <div class="pt-section-hdr takes">Near-Term Hold / Trim at Strength</div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Hold into Sep 15 Investor Day:</strong> The Vylor/New Corteva separation valuation presentation is the last remaining catalyst for a meaningful re-rating above current levels. If Vylor is valued publicly at 15x+ EBITDA, CTVA trades to $88–95.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Trim aggressively at $88+:</strong> At $88–95, CTVA would be pricing in the full SOTP benefit, the royalty ramp, and a successful separation. At that level, risk/reward shifts unfavorably for new money.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Full exit post-separation:</strong> Once Vylor and New Corteva trade independently (Q4 2026), evaluate each stub separately. New Corteva (CP) is likely to be the weaker link at 9–11x EV/EBITDA with ongoing LatAm pricing headwinds.</div></div>
+      </div>
+      <div class="pt-section">
+        <div class="pt-section-hdr puts">Don't Wait for These Bear Events</div>
+        <div class="pt-item"><div class="pt-dot put"></div><div>Separation delay announcement — sell immediately; reflects execution problem</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div>Guidance cut on 2026 EBITDA below $3.9B — multiple compression likely from 12.5x to 10–11x</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div>PFAS litigation headline with material liability quantification</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle ntr">NTR — Entry Strategy</div>
+      <div class="pt-section">
+        <div class="pt-section-hdr takes">Entry Triggers — Buy Zone</div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>$60–63 on Iran deal headline:</strong> This is the ideal entry — sentiment-driven overshoot where the market prices Iran full impact but ignores potash insulation and nat gas offset. A 10–12% drawdown from current $70 = $62–63.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>$65–68 on broader market weakness:</strong> If no Iran catalyst materializes, a general risk-off episode or commodity selloff could bring NTR to $65–68 — still an attractive entry at 7.0–7.3x fwd EV/EBITDA.</div></div>
+        <div class="pt-item"><div class="pt-dot take"></div><div><strong>Accumulate ahead of Q2 earnings (Aug '26):</strong> Q2 is peak seasonal quarter — a strong beat reinforces the thesis and may close the gap to consensus $81 PT quickly.</div></div>
+      </div>
+      <div class="pt-section">
+        <div class="pt-section-hdr puts">Position Sizing Considerations</div>
+        <div class="pt-item"><div class="pt-dot put"></div><div>NTR beta of ~1.1 means it moves with the market; size appropriately for portfolio cyclicality budget</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div>Potash cycle is your core bet — if $220/t is the new normal for 3+ years, base case is $73–75 with limited upside. Conviction requires a view on potash normalization.</div></div>
+        <div class="pt-item"><div class="pt-dot put"></div><div>Stop loss consideration: $55 (if reached = potash bear case materializing; thesis broken)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Scenario Returns — NTR at Various Entry Points</div>
+    <table class="fo-table">
+      <thead><tr>
+        <th>NTR Entry Price</th>
+        <th class="center">EV/EBITDA at Entry</th>
+        <th class="center">Return to $81 PT</th>
+        <th class="center">Return to $90 Bull</th>
+        <th class="center">Return to $73 Base</th>
+        <th class="center">Div Yield at Entry</th>
+        <th class="center">Total Return (Base, 1yr)</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-family:var(--mono);color:var(--txt2);font-weight:700">$70 (current)</td>
+          <td class="ntr-td">6.9x</td>
+          <td class="ntr-td">+16%</td>
+          <td class="ntr-td">+29%</td>
+          <td class="ntr-td">+4%</td>
+          <td class="ntr-td">3.1%</td>
+          <td class="ntr-td">+7%</td>
+        </tr>
+        <tr style="background:rgba(34,197,94,.04)">
+          <td style="font-family:var(--mono);color:#86efac;font-weight:700">$65 (mild Iran pullback)</td>
+          <td class="ntr-td">6.4x</td>
+          <td class="ntr-td">+25%</td>
+          <td class="ntr-td">+38%</td>
+          <td class="ntr-td">+12%</td>
+          <td class="ntr-td">3.4%</td>
+          <td class="ntr-td">+15%</td>
+        </tr>
+        <tr style="background:rgba(34,197,94,.07)">
+          <td style="font-family:var(--mono);color:#4ade80;font-weight:700">$62 (full Iran panic)</td>
+          <td class="ntr-td">6.1x</td>
+          <td class="ntr-td">+31%</td>
+          <td class="ntr-td">+45%</td>
+          <td class="ntr-td">+18%</td>
+          <td class="ntr-td">3.5%</td>
+          <td class="ntr-td">+21%</td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--mono);color:var(--rt);font-weight:700">$55 (thesis broken)</td>
+          <td class="ntr-td">5.4x</td>
+          <td class="ntr-td">+47%</td>
+          <td class="ntr-td">+64%</td>
+          <td class="ntr-td">+33%</td>
+          <td class="ntr-td">4.0%</td>
+          <td style="text-align:center;font-family:var(--mono);color:var(--rt)">Reassess thesis</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;font-size:11px;color:var(--txt3);font-family:var(--mono)">Note: Total return (base) = return to $73 + dividend yield. Bull scenario uses $90 target. All figures approximate.</div>
+  </div>
+
+  <div class="card dual-card">
+    <div class="ctitle purple">Relative Value — The Bottom Line</div>
+    <p class="prose">On a <strong>risk-adjusted relative value basis, NTR is the better positioned of the two for a 12–18 month hold</strong>. You are paying 6.9x EV/EBITDA for the world's largest potash franchise with a 3.1% dividend and a 2027 catalyst (potash price recovery) that is not priced in. CTVA, by contrast, is priced at 12.5x EV/EBITDA for a business undergoing corporate complexity (separation), absorbing $2B+ in cash outflows, with the primary upside scenario (Vylor re-rating) already partially discounted.</p>
+    <p class="prose">The key pushback on NTR is <em>cycle timing</em> — potash at $220/t is not a distressed price but it is below midcycle. The history suggests that demand growth eventually wins and prices normalize above $270/t. With Iran risk providing the near-term pullback opportunity, the setup is: <strong>be patient, let Iran-driven weakness do the work, enter $60–65, hold to 2027.</strong></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+      <span class="tag amber">Wait for Iran pullback</span>
+      <span class="tag green">NTR target entry: $60–65</span>
+      <span class="tag green">Potash recovery = 2027 catalyst</span>
+      <span class="tag blue">CTVA: hold to Sep Investor Day</span>
+      <span class="tag blue">CTVA: trim at $88+</span>
+      <span class="tag purple">Rotation completes Q4 '26</span>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════ CHARTS INIT ═══════════════════ -->
+<script>
+const co = '#93c5fd', ng = '#86efac', gc = 'rgba(255,255,255,.08)', tc = '#8496b0';
+Chart.defaults.color = tc;
+Chart.defaults.borderColor = '#1e2d45';
+
+// CTVA Revenue + EBITDA
+new Chart(document.getElementById('ctvaFinChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2021','2022','2023','2024','2025','2026E'],
+    datasets: [
+      {label:'Revenue ($B)', data:[15.7,17.5,17.2,16.9,17.4,18.1], backgroundColor:'rgba(59,130,246,.2)', borderColor:'rgba(59,130,246,.5)', borderWidth:1, yAxisID:'y'},
+      {label:'Op EBITDA ($B)', data:[2.58,3.05,3.38,3.39,3.85,4.10], type:'line', borderColor:'#93c5fd', backgroundColor:'rgba(59,130,246,.15)', tension:.35, pointRadius:4, pointBackgroundColor:'#93c5fd', yAxisID:'y2'}
+    ]
+  },
+  options: {responsive:true, maintainAspectRatio:false, interaction:{mode:'index'},
+    scales:{y:{grid:{color:gc},ticks:{callback:v=>v+'B'},title:{display:true,text:'Revenue ($B)'}},
+            y2:{position:'right',grid:{display:false},ticks:{callback:v=>v+'B'},title:{display:true,text:'EBITDA ($B)'}}},
+    plugins:{legend:{labels:{boxWidth:12}}}}
+});
+
+// NTR Revenue + EBITDA
+new Chart(document.getElementById('ntrFinChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2021','2022','2023','2024','2025','2026E'],
+    datasets: [
+      {label:'Revenue ($B)', data:[27.7,37.9,29.1,26.0,26.9,27.5], backgroundColor:'rgba(34,197,94,.15)', borderColor:'rgba(34,197,94,.4)', borderWidth:1, yAxisID:'y'},
+      {label:'Adj EBITDA ($B)', data:[7.1,12.17,6.06,5.36,6.05,6.3], type:'line', borderColor:'#86efac', backgroundColor:'rgba(34,197,94,.15)', tension:.35, pointRadius:4, pointBackgroundColor:'#86efac', yAxisID:'y2'}
+    ]
+  },
+  options: {responsive:true, maintainAspectRatio:false, interaction:{mode:'index'},
+    scales:{y:{grid:{color:gc},ticks:{callback:v=>v+'B'},title:{display:true,text:'Revenue ($B)'}},
+            y2:{position:'right',grid:{display:false},ticks:{callback:v=>v+'B'},title:{display:true,text:'EBITDA ($B)'}}},
+    plugins:{legend:{labels:{boxWidth:12}}}}
+});
+
+// CTVA Segment EBITDA donut
+new Chart(document.getElementById('ctvaSegChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Seed','Crop Protection'],
+    datasets: [{data:[2636,1350], backgroundColor:['rgba(59,130,246,.7)','rgba(59,130,246,.3)'], borderColor:['#3b82f6','#1e3a5f'], borderWidth:2}]
+  },
+  options: {responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{boxWidth:14}},
+    tooltip:{callbacks:{label:ctx=>' $'+ctx.raw+'M ('+Math.round(ctx.raw/3986*100)+'%)'}}},
+    cutout:'60%'}
+});
+
+// NTR Segment EBITDA donut
+new Chart(document.getElementById('ntrSegChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Potash','Nitrogen','Retail','Phosphate','Corp/Other'],
+    datasets: [{data:[2254,2147,1736,382,-427], backgroundColor:['rgba(34,197,94,.8)','rgba(34,197,94,.55)','rgba(34,197,94,.35)','rgba(34,197,94,.2)','rgba(239,68,68,.25)'], borderColor:['#22c55e','#22c55e','#22c55e','#22c55e','#ef4444'], borderWidth:2}]
+  },
+  options: {responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{boxWidth:14}},
+    tooltip:{callbacks:{label:ctx=>' $'+ctx.raw+'M'}}},
+    cutout:'60%'}
+});
+
+// EPS comparison
+new Chart(document.getElementById('epsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2021','2022','2023','2024','2025','2026E'],
+    datasets: [
+      {label:'CTVA Op EPS', data:[2.15,2.68,2.68,2.57,3.34,3.62], backgroundColor:'rgba(59,130,246,.6)', borderColor:'#3b82f6', borderWidth:1},
+      {label:'NTR Adj EPS', data:[6.23,13.19,4.44,3.47,4.56,6.00], backgroundColor:'rgba(34,197,94,.5)', borderColor:'#22c55e', borderWidth:1}
+    ]
+  },
+  options: {responsive:true, maintainAspectRatio:false, interaction:{mode:'index'},
+    scales:{y:{grid:{color:gc},ticks:{callback:v=>'$'+v}}},
+    plugins:{legend:{labels:{boxWidth:12}}}}
+});
+
+// FCF comparison
+new Chart(document.getElementById('fcfChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2022','2023','2024','2025','2026E'],
+    datasets: [
+      {label:'CTVA FCF ($B)', data:[null,1.22,1.70,2.90,3.0], backgroundColor:'rgba(59,130,246,.6)', borderColor:'#3b82f6', borderWidth:1},
+      {label:'NTR FCF ($B)', data:[5.64,2.40,1.38,2.10,2.50], backgroundColor:'rgba(34,197,94,.5)', borderColor:'#22c55e', borderWidth:1}
+    ]
+  },
+  options: {responsive:true, maintainAspectRatio:false, interaction:{mode:'index'},
+    scales:{y:{grid:{color:gc},ticks:{callback:v=>'$'+v+'B'}}},
+    plugins:{legend:{labels:{boxWidth:12}}}}
+});
+
+// CTVA Multiples bar
+new Chart(document.getElementById('ctvaMultChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Fwd P/E','EV/EBITDA (fwd)','P/FCF','EV/EBITDA (trail)'],
+    datasets: [
+      {label:'CTVA', data:[21.5,12.5,18,13.0], backgroundColor:'rgba(59,130,246,.5)', borderColor:'#3b82f6', borderWidth:1},
+      {label:'Ag Sector Avg', data:[18,10.6,16,11], backgroundColor:'rgba(255,255,255,.08)', borderColor:'rgba(255,255,255,.2)', borderWidth:1}
+    ]
+  },
+  options: {responsive:true, maintainAspectRatio:false, scales:{y:{grid:{color:gc},ticks:{callback:v=>v+'x'}}},
+    plugins:{legend:{labels:{boxWidth:12}}}}
+});
+
+// NTR Multiples bar
+new Chart(document.getElementById('ntrMultChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Fwd P/E','EV/EBITDA (fwd)','P/FCF','EV/EBITDA (trail)'],
+    datasets: [
+      {label:'NTR', data:[12,6.9,14,7.3], backgroundColor:'rgba(34,197,94,.5)', borderColor:'#22c55e', borderWidth:1},
+      {label:'5yr Sector Median', data:[15,10.6,16,10.6], backgroundColor:'rgba(255,255,255,.08)', borderColor:'rgba(255,255,255,.2)', borderWidth:1}
+    ]
+  },
+  options: {responsive:true, maintainAspectRatio:false, scales:{y:{grid:{color:gc},ticks:{callback:v=>v+'x'}}},
+    plugins:{legend:{labels:{boxWidth:12}}}}
+});
+
+// Peer EV/EBITDA chart
+new Chart(document.getElementById('peerMultChart'), {
+  type: 'bar',
+  data: {
+    labels: ['CF Industries','Mosaic','BASF Agri','K+S','Yara','NTR','Bayer CropSci','FMC','ICL','CTVA'],
+    datasets: [{
+      label: 'EV/EBITDA (fwd)',
+      data: [6.3, 5.3, 9.0, 7.5, 8.5, 6.9, 8.5, 11.8, 9.0, 12.5],
+      backgroundColor: [
+        'rgba(148,163,184,.4)','rgba(148,163,184,.4)','rgba(148,163,184,.4)',
+        'rgba(148,163,184,.4)','rgba(148,163,184,.4)',
+        'rgba(34,197,94,.6)',
+        'rgba(148,163,184,.4)','rgba(148,163,184,.4)','rgba(148,163,184,.4)',
+        'rgba(59,130,246,.6)'
+      ],
+      borderColor: [
+        'rgba(148,163,184,.4)','rgba(148,163,184,.4)','rgba(148,163,184,.4)',
+        'rgba(148,163,184,.4)','rgba(148,163,184,.4)',
+        '#22c55e',
+        'rgba(148,163,184,.4)','rgba(148,163,184,.4)','rgba(148,163,184,.4)',
+        '#3b82f6'
+      ],
+      borderWidth: 1
+    }]
+  },
+  options: {responsive:true, maintainAspectRatio:false,
+    scales:{y:{grid:{color:gc},ticks:{callback:v=>v+'x'},min:4},x:{grid:{color:gc}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' EV/EBITDA: '+ctx.raw+'x'}}}}
+});
+</script>
+
+<!-- Tab switching -->
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tpanel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
